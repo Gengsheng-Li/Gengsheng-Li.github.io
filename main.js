@@ -30,7 +30,7 @@ const SITE = {
 
   // Google Scholar 指标（会变化，记得偶尔更新；不想显示就把 showScholarStats 设为 false）
   showScholarStats: true,
-  scholarStats: { citations: 178, hIndex: 6, i10Index: 4 },
+  scholarStats: { citations: 213, hIndex: 7, i10Index: 6 },
 
   bio:
     "My research centers on post-training " +
@@ -81,7 +81,7 @@ const SITE = {
       venue: "arXiv preprint",
       status: "Preprint",
       year: 2026,
-      citations: 5,
+      citations: 10,
       links: { Paper: "https://arxiv.org/abs/2609.23697" },
     },
     {
@@ -121,7 +121,7 @@ const SITE = {
       venue: "EMNLP",
       status: "Accepted",
       year: 2026,
-      citations: 31,
+      citations: 36,
       links: { Paper: "https://arxiv.org/abs/2606.15912", Code: "https://github.com/Zzzz-166/Guided-OPD" },
     },
     {
@@ -131,7 +131,7 @@ const SITE = {
       venue: "NeurIPS",
       status: "Accepted",
       year: 2026,
-      citations: 26,
+      citations: 34,
       links: { Paper: "https://arxiv.org/abs/2605.21924" },
     },
     {
@@ -141,7 +141,7 @@ const SITE = {
       venue: "arXiv preprint",
       status: "Preprint",
       year: 2026,
-      citations: 20,
+      citations: 22,
       links: { Paper: "https://arxiv.org/abs/2605.07396", Code: "https://github.com/Peregrine123/ROPD_official" },
     },
     {
@@ -151,7 +151,7 @@ const SITE = {
       venue: "COLM",
       status: "Accepted",
       year: 2026,
-      citations: 74,
+      citations: 85,
       links: { Paper: "https://arxiv.org/abs/2604.02288" },
     },
     {
@@ -161,7 +161,7 @@ const SITE = {
       venue: "ICML",
       status: "Accepted",
       year: 2026,
-      citations: 9,
+      citations: 11,
       links: { Paper: "https://arxiv.org/abs/2602.13103", Code: "https://github.com/Gengsheng-Li/R-Diverse" },
     },
     {
@@ -171,7 +171,7 @@ const SITE = {
       venue: "EuCNC",
       status: "Accepted",
       year: 2025,
-      citations: 3,
+      citations: 4,
       links: { Paper: "https://ieeexplore.ieee.org/document/11037111" },
     },
   ],
@@ -225,7 +225,7 @@ const SITE = {
     { year: "2024", text: "Outstanding Final Year Project, UCD" },
   ],
 
-  lastUpdated: "2026-11-07",
+  lastUpdated: "2026-11-25",
 };
 
 /* ============================================================================
