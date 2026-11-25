@@ -91,7 +91,7 @@ const SITE = {
       venue: "arXiv preprint",
       status: "Preprint",
       year: 2026,
-      citations: 1,
+      citations: 2,
       links: { Paper: "https://arxiv.org/abs/2609.14193" },
     },
     {
