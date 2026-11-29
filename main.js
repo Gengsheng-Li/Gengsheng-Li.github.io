@@ -30,7 +30,7 @@ const SITE = {
 
   // Google Scholar 指标（会变化，记得偶尔更新；不想显示就把 showScholarStats 设为 false）
   showScholarStats: true,
-  scholarStats: { citations: 213, hIndex: 7, i10Index: 6 },
+  scholarStats: { citations: 218, hIndex: 7, i10Index: 6 },
 
   bio:
     "My research centers on post-training " +
@@ -131,7 +131,7 @@ const SITE = {
       venue: "NeurIPS",
       status: "Accepted",
       year: 2026,
-      citations: 34,
+      citations: 39,
       links: { Paper: "https://arxiv.org/abs/2605.21924" },
     },
     {
@@ -225,7 +225,7 @@ const SITE = {
     { year: "2024", text: "Outstanding Final Year Project, UCD" },
   ],
 
-  lastUpdated: "2026-11-25",
+  lastUpdated: "2026-11-29",
 };
 
 /* ============================================================================
