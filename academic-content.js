@@ -186,8 +186,8 @@ function renderAcademicContent(lang) {
       <h3>${title}</h3><p class="authors"><span class="detail-icon" aria-hidden="true">🧑‍💻</span> ${authors}</p>
       ${note ? `<p class="author-note">${esc(note)}</p>` : ""}
       <p class="paper-conference${preprint ? " preprint" : ""}"><span class="detail-icon" aria-hidden="true">🏛️</span> ${esc(conference)}, ${p.year}</p>
-      ${topic ? `<div class="paper-topics"><span class="topic-tag">${esc(topic)}</span></div>` : ""}
-      <div class="paper-links">${buttons}${cite}${rank}</div></div></article>`;
+      <div class="paper-links">${topic ? `<span class="topic-tag">${esc(topic)}</span>` : ""}${buttons}${cite}${rank}</div>
+      </div></article>`;
   }
 
   const toggleLabel = () => showAll
