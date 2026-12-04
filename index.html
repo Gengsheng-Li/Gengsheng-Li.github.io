@@ -1,53 +1,57 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gengsheng Li · Research</title>
-  <meta name="description" content="Gengsheng Li's academic homepage. Research on recursive self-improvement and on-policy distillation for large language and vision-language models.">
+  <title>Gengsheng Li · 李庚晟</title>
+  <meta name="description" content="Academic homepage of Gengsheng Li. Research on large language model post-training, on-policy distillation, and recursive self-improvement.">
   <meta name="author" content="Gengsheng Li">
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="Gengsheng Li · Research">
+  <meta property="og:title" content="Gengsheng Li · 李庚晟">
   <meta property="og:description" content="Research, publications, and experience in large model post-training.">
   <link rel="canonical" href="https://gengsheng-li.github.io/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='11' fill='%23203f67'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='33' fill='white' text-anchor='middle'%3EGL%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261204">
-  <link rel="stylesheet" href="paper-figures.css?v=20261204">
+  <link rel="stylesheet" href="style.css?v=20261204-template">
+  <!-- The local layout also works if the original, integrity-pinned template is unavailable. -->
+  <link rel="stylesheet" href="https://handsome-rich.github.io/style.css" crossorigin="anonymous"
+        referrerpolicy="no-referrer" integrity="sha384-T/zAYr43+lVHdz6AuQnhV7DxcfFjqN1wHXus5pjpnqkcH5MtUyN43/32gAjhRfqD"
+        media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="site-custom.css?v=20261204-template">
   <script defer src="locale-zh.js?v=20261204"></script>
-  <script defer src="paper-figures.js?v=20261204"></script>
-  <script defer src="main.js?v=20261204"></script>
+  <script defer src="academic-content.js?v=20261204-template"></script>
+  <script defer src="main.js?v=20261204-template"></script>
 </head>
-<body id="top">
-  <a class="skip-link" href="#content" data-zh="跳至正文">Skip to content</a>
-  <header class="masthead">
-    <div class="masthead__inner">
-      <a class="wordmark" href="#top" aria-label="Gengsheng Li homepage"><span class="monogram" aria-hidden="true">GL</span><span>Gengsheng Li</span></a>
-      <nav id="navMenu" class="nav-links" aria-label="Sections">
-        <a href="#about" data-zh="简介" aria-current="location">About</a>
-        <a href="#publications" data-zh="论文">Publications</a>
-        <a href="#news" data-zh="动态">News</a>
-        <a href="#experience" data-zh="实习">Experience</a>
-        <a href="#education" data-zh="教育">Education</a>
-        <a href="#honors" data-zh="荣誉">Awards</a>
-      </nav>
-      <div class="header-tools">
-        <button type="button" class="lang-control" id="langToggle" lang="zh-CN">中文</button>
-        <button type="button" class="icon-control" id="themeToggle" aria-label="Switch theme"></button>
-        <button type="button" class="icon-control menu-control" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="navMenu"><span aria-hidden="true">☰</span></button>
+<body>
+  <a class="skip-link" href="#main" data-en="Skip to content" data-zh="跳至正文">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="#about" data-en="Homepage" data-zh="主页">Homepage</a>
+      <div class="header-controls">
+        <nav id="navMenu" aria-label="Main navigation">
+          <a class="active" href="#about" aria-current="location" data-en="About Me" data-zh="关于我">About Me</a>
+          <a href="#experience" data-en="Experience" data-zh="实习经历">Experience</a>
+          <a href="#publications" data-en="Publications" data-zh="代表论文">Publications</a>
+          <a href="#education" data-en="Education" data-zh="教育经历">Education</a>
+        </nav>
+        <button type="button" class="language-toggle" id="language-toggle" aria-label="切换到中文" aria-pressed="false" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h12M9 3v2M5 6c1 5 4 8 8 10M13 6c-1 5-4 9-8 10M14 21l4-10 4 10M16 17h4"/></svg><span id="langLabel" lang="zh-CN">中文</span>
+        </button>
       </div>
     </div>
   </header>
   <div class="page-layout">
-    <aside id="hero" class="profile" aria-label="Profile"><h1>Gengsheng Li</h1></aside>
-    <main id="content" tabindex="-1">
-      <section id="about"><h2>About me</h2><p>I study post-training for large language and vision-language models, with a focus on on-policy distillation and recursive self-improvement.</p></section>
-      <section id="publications"><h2>Publications</h2><noscript><p><a href="https://scholar.google.com/citations?user=uvBL9UMAAAAJ">View publications on Google Scholar</a></p></noscript></section>
-      <section id="news"></section>
-      <section id="experience"></section>
-      <section id="education"></section>
-      <section id="honors"></section>
+    <aside id="hero" class="profile profile--no-portrait" aria-label="Profile and contact">
+      <div class="profile-info"><h1>Gengsheng Li <small lang="zh-CN">李庚晟</small></h1>
+      <p class="profile-role">Ph.D. @ CASIA</p></div>
+    </aside>
+    <main id="main" tabindex="-1">
+      <section id="about" class="about section"><div class="section-heading"><h2>👋 About me</h2></div><p>I study post-training for large language and vision-language models at the Institute of Automation, Chinese Academy of Sciences.</p></section>
+      <section id="news" class="section congrats-section"></section>
+      <section id="experience" class="section"></section>
+      <section id="publications" class="section selected-section"><noscript><a href="https://scholar.google.com/citations?user=uvBL9UMAAAAJ">View publications on Google Scholar</a></noscript></section>
+      <section id="education" class="section"></section>
+      <section id="honors" class="section honors-section"></section>
+      <footer id="footer"></footer>
     </main>
   </div>
-  <footer id="footer" class="footer"></footer>
 </body>
 </html>

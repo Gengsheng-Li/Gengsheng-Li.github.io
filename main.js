@@ -90,6 +90,9 @@ const SITE = {
     {
       domain: "OPD",
       figure: "data-free",
+      image: "https://raw.githubusercontent.com/Ryuki661/DF-OPD/main/assets/dfopd_workflow.png",
+      imageAlt: "Data-Free OPD, Figure 5: distillation with self-generated prompts",
+      imageAltZh: "Data-Free OPD 图 5，使用自生成问题进行蒸馏",
       title: "Data-Free On-Policy Distillation: How Far Can We Go Without External Data?",
       authors: "Gengsheng Li*, Mao Zheng*, Mingyang Song*, Jie Sun, Zeyuan Liu, Ruiqi Liu, Qiyong Zhong, Haiyun Guo, Junfeng Fang, Jinqiao Wang",
       note: "* Equal contribution",
@@ -124,6 +127,9 @@ const SITE = {
     {
       domain: "OPD",
       figure: "guided-opd",
+      image: "https://arxiv.org/html/2606.15912v3/figure2.png",
+      imageAlt: "Guided-OPD, Figure 2: curriculum turn-level guidance",
+      imageAltZh: "Guided-OPD 图 2，基于课程学习的逐轮指导",
       title: "On-Policy Distillation with Curriculum Turn-level Guidance for Multi-turn Agents",
       authors: "Gengsheng Li*, Mao Zheng*, Mingyang Song*, Ruiqi Liu, Tianyu Yang, Jie Sun, Qiyong Zhong, Haiyun Guo, Junfeng Fang, Dan Zhang, Jinqiao Wang",
       note: "* Equal contribution",
@@ -159,6 +165,9 @@ const SITE = {
     {
       domain: "OPD",
       figure: "srpo",
+      image: "https://arxiv.org/html/2604.02288v1/method.png",
+      imageAlt: "SRPO, Figure 2: sample routing between GRPO and SDPO",
+      imageAltZh: "SRPO 图 2，GRPO 与 SDPO 之间的样本路由",
       alphaRank: 5,
       title: "Unifying Group-Relative and Self-Distillation Policy Optimization via Sample Routing",
       authors: "Gengsheng Li*, Tianyu Yang*, Junfeng Fang, Mingyang Song, Mao Zheng, Haiyun Guo, Dan Zhang, Jinqiao Wang, Tat-Seng Chua",
@@ -172,6 +181,9 @@ const SITE = {
     {
       domain: "RSI",
       figure: "r-diverse",
+      image: "https://arxiv.org/html/2602.13103v2/figure1_sam.png",
+      imageAlt: "R-Diverse, Figure 1: diversity in self-play training",
+      imageAltZh: "R-Diverse 图 1，自博弈训练中的多样性",
       title: "R-Diverse: Mitigating Diversity Illusion in Self-Play LLM Training",
       authors: "Gengsheng Li*, Jinghan He*, Shijie Wang, Dan Zhang, Ruiqi Liu, Renrui Zhang, Zijun Yao, Junfeng Fang, Haiyun Guo, Jinqiao Wang",
       note: "* Equal contribution",
@@ -280,187 +292,91 @@ function escapeHtml(s) {
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
   }[c]));
 }
-function escapeReg(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
-
-const selectedOrder = ["r-diverse", "srpo", "guided-opd", "data-free"];
-let language = "en";
-let paperView = "selected";
-const $ = (id) => document.getElementById(id);
-const tr = (en, zh) => language === "zh" ? zh : en;
-
-function readPreference(key) {
-  try { return localStorage.getItem(key); } catch { return null; }
-}
-function savePreference(key, value) {
-  try { localStorage.setItem(key, value); } catch { /* Preferences are optional. */ }
+function preference(key, value) {
+  try {
+    if (value !== undefined) localStorage.setItem(key, value);
+    else return localStorage.getItem(key);
+  } catch { /* The controls work even if storage is unavailable. */ }
 }
 
-function titleRow(en, zh, extra = "") {
-  return `<div class="title-row"><h2>${tr(en, zh)}</h2>${extra}</div>`;
-}
+let pageLanguage = preference("homepage-language") === "zh" ? "zh" : "en";
+const root = document.documentElement;
+const languageButton = document.getElementById("language-toggle");
+// Use the template's white appearance on first visit, respecting explicit prior choices.
+root.dataset.theme = preference("theme") === "dark" ? "dark" : "light";
 
-function renderSocial() {
-  return Object.entries(LINK_META).filter(([key]) => SITE.links[key]).map(([key, meta]) => {
+function renderSidebar(chinese) {
+  const profile = document.getElementById("hero");
+  profile.classList.toggle("profile--no-portrait", !SITE.avatar);
+  profile.setAttribute("aria-label", chinese ? "个人资料与联系方式" : "Profile and contact");
+  const ext = 'target="_blank" rel="noopener noreferrer"';
+  const contacts = Object.entries(LINK_META).filter(([key]) => SITE.links[key]).map(([key, meta]) => {
     const url = meta.href ? meta.href(SITE.links[key]) : SITE.links[key];
-    const label = key === "email" ? tr("Email", "邮箱") : meta.label;
-    return `<a class="social" href="${escapeHtml(url)}">${ICONS[meta.icon]}<span>${label}</span></a>`;
+    const label = chinese ? ({email:"邮箱",scholar:"谷歌学术"}[key] || meta.label) : meta.label;
+    return `<a href="${escapeHtml(url)}" ${key==="email" ? "" : ext}>${ICONS[meta.icon]}<span>${escapeHtml(label)}</span></a>`;
   }).join("");
+  const s = SITE.scholarStats;
+  const name = chinese && SITE.nameCn ? SITE.nameCn : SITE.name;
+  const other = chinese ? SITE.name : SITE.nameCn;
+  profile.innerHTML = `${SITE.avatar ? `<img class="portrait" src="${escapeHtml(SITE.avatar)}" alt="${escapeHtml(name)}">` : ""}
+    <div class="profile-info"><h1>${escapeHtml(name)}${other ? ` <small lang="${chinese?"en":"zh-CN"}">${escapeHtml(other)}</small>` : ""}</h1>
+    <p class="profile-role">${ICONS.scholar}<span>${chinese?"博士研究生 · CASIA":"Ph.D. @ CASIA"}</span></p>
+    <p class="profile-institute">${chinese?"中国科学院大学（UCAS）":"University of Chinese Academy of Sciences"}</p>
+    <div class="social-links">${contacts}</div>
+    ${SITE.showScholarStats ? `<p class="profile-metrics"><strong>${s.citations}</strong> ${chinese?"次引用":"citations"}<br>
+      h-index <strong>${s.hIndex}</strong> · i10-index <strong>${s.i10Index}</strong><br>
+      <small>${chinese?"统计于":"As of"} <time datetime="${SITE.scholarUpdated}">${SITE.scholarUpdated}</time></small></p>` : ""}</div>`;
 }
 
-function renderProfile() {
-  const s = SITE;
-  const affiliations = language === "zh" ? ["中国科学院自动化研究所", "中国科学院大学"] : s.affiliationHtml.split(" | ");
-  const metrics = [[s.scholarStats.citations, tr("Citations", "总引用")], [s.scholarStats.hIndex, "h-index"], [s.scholarStats.i10Index, "i10-index"]];
-  $("hero").innerHTML = `
-    ${s.avatar ? `<img class="portrait" src="${escapeHtml(s.avatar)}" alt="${escapeHtml(s.name)}">` : ""}
-    <div class="profile-top"><h1>${escapeHtml(tr(s.name,s.nameCn || s.name))}</h1>
-    ${s.nameCn ? `<p class="other-name" lang="${tr("zh-CN","en")}">${escapeHtml(tr(s.nameCn,s.name))}</p>` : ""}</div>
-    <p class="role">${escapeHtml(tr(s.role,"博士研究生"))}</p>
-    <div class="affiliations">${affiliations.map(x=>`<p>${escapeHtml(x)}</p>`).join("")}</div>
-    <div class="contact">${renderSocial()}</div>
-    ${s.showScholarStats ? `<div class="impact"><div class="impact-head">Google Scholar</div>
-       <dl class="stats">${metrics.map(([v,k])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
-       <div class="snapshot">${tr("As of","统计于")} <time datetime="${s.scholarUpdated}">${s.scholarUpdated}</time></div></div>` : ""}`;
+function themeLabel(chinese) {
+  if (root.dataset.theme === "dark") return chinese ? "浅色模式" : "Light mode";
+  return chinese ? "深色模式" : "Dark mode";
 }
 
-function renderAbout() {
-  const bio = language === "zh" ? ZH.bio : SITE.bio;
-  $("about").innerHTML = titleRow("About me","关于我") +
-    bio.map(x=>`<p class="bio">${escapeHtml(x)}</p>`).join("") +
-    `<details class="interest-details"><summary>${tr("Research interests","研究方向")}</summary>
-      <ul>${SITE.interests.map(x=>`<li>${escapeHtml(tr(x, ZH.interests[x] || x))}</li>`).join("")}</ul></details>`;
-}
-
-function authorLine(authors) {
-  return authors.split(", ").map(author => {
-    const name = author.replace(/\*+$/, "");
-    return SITE.meNames.includes(name) ? `<strong>${escapeHtml(author)}</strong>` : escapeHtml(author);
-  }).join(", ");
-}
-
-function paperRow(p) {
-  const links = Object.entries(p.links || {}).filter(([,url])=>url);
-  const title = escapeHtml(p.title);
-  const venue = p.venueLabel || (p.venue === "arXiv preprint" ? tr("arXiv preprint","arXiv 预印本") : p.venue);
-  const name = links.length ? `<a href="${escapeHtml(links[0][1])}">${title}</a>` : title;
-  const resource = ([k,url]) => `<a class="resource" href="${escapeHtml(url)}">${k === "Paper" ? ICONS.arxiv : k === "Code" ? ICONS.github : ICONS.link}${escapeHtml(tr(k, {Paper:"论文",Code:"代码"}[k] || k))}</a>`;
-  const figure = p.figure ? paperFigure(p.figure,language) : "";
-  const domain = p.domain === "Federated learning" ? tr(p.domain,"联邦学习") : p.domain;
-  return `<article class="paper${figure ? " paper--illustrated" : ""}">
-    ${figure}<div class="paper-body"><p class="paper-meta"><span>${escapeHtml(venue)} ${p.year}</span>
-    ${domain ? `<span class="domain">${escapeHtml(domain)}</span>` : ""}</p>
-    <h3>${name}</h3><p class="authors">${authorLine(p.authors)}</p>
-    ${p.note ? `<p class="paper-note">${escapeHtml(p.note === "* Equal contribution" ? tr(p.note,"* 同等贡献") : p.note)}</p>` : ""}
-    <div class="paper-links">${links.map(resource).join("")}
-    ${p.citations ? `<span class="cite">${ICONS.scholar}${tr(p.citations+" "+(p.citations === 1 ? "citation" : "citations"),p.citations+" 次引用")}</span>` : ""}
-    ${p.alphaRank ? `<span class="trend">alphaXiv #${p.alphaRank}</span>` : ""}</div></div></article>`;
-}
-
-function renderPublications() {
-  const all = SITE.publications;
-  const selected = selectedOrder.map(key=>all.find(p=>p.figure===key)).filter(Boolean);
-  const labels = {selected: tr("Selected","代表作"), all: tr("All papers","全部论文")};
-  const controls = `<div class="paper-switch" role="group" aria-label="${tr("Publication list","论文列表")}">
-    ${Object.entries(labels).map(([value,label])=>`<button type="button" data-view="${value}" aria-pressed="${paperView===value}">${label} <span>${value==="selected"?selected.length:all.length}</span></button>`).join("")}</div>`;
-  const papers = paperView === "selected" ? selected : all;
-  $("publications").innerHTML = titleRow("Publications","论文",controls) + papers.map(paperRow).join("");
-}
-
-function renderNews() {
-  const items = SITE.news.map(n => `<li class="dated"><span class="date">${escapeHtml(n.date)}</span><span>${tr(n.html,ZH.news[n.html] || n.html)}</span></li>`);
-  const more = items.slice(3);
-  $("news").innerHTML = titleRow("News","近期动态") + `<ul class="dated-list">${items.slice(0,3).join("")}</ul>` +
-    (more.length ? `<details class="archive"><summary>${tr("Earlier news","更早动态")} <span>(${more.length})</span></summary><ul class="dated-list">${more.join("")}</ul></details>` : "");
-}
-
-function renderEntries(id,en,zh,nameKey,roleKey) {
-  const entries = SITE[id].map(original=>{
-    const entry = language === "zh" && ZH[id][original[nameKey]] || original;
-    const details = Array.isArray(entry.detail) ? entry.detail : [entry.detail];
-    return `<li class="entry"><div class="entry-line"><h3>${escapeHtml(entry[nameKey])}</h3><span class="date">${escapeHtml(entry.period)}</span></div>
-      <p class="entry-role">${escapeHtml(entry[roleKey])}</p>${details.filter(Boolean).map(d=>`<p class="entry-detail">${escapeHtml(d)}</p>`).join("")}</li>`;
+function renderPage() {
+  const chinese = pageLanguage === "zh";
+  root.lang = chinese ? "zh-CN" : "en";
+  root.dataset.lang = pageLanguage;
+  document.querySelectorAll("[data-en][data-zh]").forEach(node => node.textContent = node.dataset[pageLanguage]);
+  const label = document.getElementById("langLabel");
+  label.textContent = chinese ? "English" : "中文";
+  label.lang = chinese ? "en" : "zh-CN";
+  languageButton.setAttribute("aria-pressed", String(chinese));
+  languageButton.setAttribute("aria-label", chinese ? "Switch to English" : "切换到中文");
+  document.getElementById("navMenu").setAttribute("aria-label", chinese ? "主导航" : "Main navigation");
+  renderSidebar(chinese);
+  renderAcademicContent(pageLanguage);
+  document.getElementById("footer").innerHTML = `<span>© ${SITE.lastUpdated.slice(0,4)} ${escapeHtml(SITE.name)} · ${chinese?"更新于":"Updated"} <time>${SITE.lastUpdated}</time></span>
+    <span><a href="https://handsome-rich.github.io/" target="_blank" rel="noopener noreferrer">${chinese?"主页模板":"Homepage template"}</a> ·
+    <button type="button" id="themeToggle">${themeLabel(chinese)}</button> · <a href="#about">${chinese?"回到顶部":"Back to top"}</a></span>`;
+  document.getElementById("themeToggle").addEventListener("click",event=>{
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    preference("theme",root.dataset.theme);
+    event.currentTarget.textContent=themeLabel(chinese);
   });
-  $(id).innerHTML = titleRow(en,zh) + `<ul class="entry-list">${entries.join("")}</ul>`;
 }
 
-function applyTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  const dark = theme === "dark";
-  $("themeToggle").innerHTML = dark ? ICONS.sun : ICONS.moon;
-  $("themeToggle").setAttribute("aria-label", dark ? tr("Switch to light mode","切换浅色模式") : tr("Switch to dark mode","切换深色模式"));
-}
-
-function render() {
-  document.documentElement.lang = tr("en","zh-CN");
-  document.querySelectorAll("[data-zh]").forEach(el=>{
-    if(!el.dataset.en) el.dataset.en=el.textContent;
-    el.textContent=tr(el.dataset.en,el.dataset.zh);
-  });
-  $("langToggle").textContent=tr("中文","English");
-  $("langToggle").lang=tr("zh-CN","en");
-  $("langToggle").setAttribute("aria-label",tr("切换到中文版","Switch to English"));
-  $("hero").setAttribute("aria-label",tr("Profile","个人资料"));
-  $("navMenu").setAttribute("aria-label",tr("Sections","栏目导航"));
-  $("menuToggle").setAttribute("aria-label",tr("Menu","导航菜单"));
-  const openInterests = $("about").querySelector("details")?.open;
-  const openNews = $("news").querySelector("details")?.open;
-  renderProfile(); renderAbout(); renderPublications(); renderNews();
-  if(openInterests) $("about").querySelector("details").open=true;
-  if(openNews && $("news").querySelector("details")) $("news").querySelector("details").open=true;
-  renderEntries("experience","Experience","实习经历","org","role");
-  renderEntries("education","Education","教育经历","school","degree");
-  $("honors").innerHTML = titleRow("Honors &amp; awards","荣誉与奖项") + '<ul class="dated-list">' +
-    SITE.honors.map(h=>`<li class="dated"><span class="date">${escapeHtml(h.year)}</span><span>${escapeHtml(tr(h.text,ZH.honors[h.text] || h.text))}</span></li>`).join("")+"</ul>";
-  $("footer").innerHTML = `<div>© ${SITE.lastUpdated.slice(0,4)} ${escapeHtml(SITE.name)}</div><div>${tr("Last updated","最近更新")} <time datetime="${SITE.lastUpdated}">${SITE.lastUpdated}</time></div>`;
-  applyTheme(document.documentElement.dataset.theme);
-}
-
-function setMenu(open) {
-  $("navMenu").classList.toggle("open",open);
-  $("menuToggle").setAttribute("aria-expanded",String(open));
-}
-
-function initNavigation() {
-  const anchors = Array.from($("navMenu").querySelectorAll("a"));
-  const sections = anchors.map(a=>$(a.hash.slice(1)));
-  let pending=false;
-  function markSection() {
-    const top=document.querySelector(".masthead").getBoundingClientRect().height + 32;
-    let active=sections[0];
-    for(const section of sections) if(section.getBoundingClientRect().top <= top) active=section;
-    if(window.innerHeight+window.scrollY >= document.documentElement.scrollHeight-2) active=sections[sections.length-1];
-    for(const anchor of anchors) {
-      if(anchor.hash === "#"+active.id) anchor.setAttribute("aria-current","location");
-      else anchor.removeAttribute("aria-current");
-    }
-    pending=false;
+const navLinks = Array.from(document.querySelectorAll("#navMenu a"));
+function updateNavigation() {
+  const threshold = document.querySelector(".site-header").getBoundingClientRect().height + 40;
+  let current = navLinks[0];
+  for (const link of navLinks) {
+    if (document.getElementById(link.hash.slice(1)).getBoundingClientRect().top <= threshold) current=link;
   }
-  function requestMark() { if(!pending){pending=true; requestAnimationFrame(markSection);} }
-  window.addEventListener("scroll",requestMark,{passive:true});
-  window.addEventListener("resize",requestMark);
-  $("navMenu").addEventListener("click",()=>setMenu(false));
-  $("menuToggle").addEventListener("click",()=>setMenu($("menuToggle").getAttribute("aria-expanded")!=="true"));
-  document.addEventListener("keydown",e=>{if(e.key==="Escape" && $("menuToggle").getAttribute("aria-expanded")==="true"){setMenu(false);$("menuToggle").focus();}});
-  document.addEventListener("click",e=>{if(!e.target.closest(".masthead"))setMenu(false);});
-  requestMark();
+  for (const link of navLinks) {
+    link.classList.toggle("active",link === current);
+    if(link === current) link.setAttribute("aria-current","location");
+    else link.removeAttribute("aria-current");
+  }
 }
-
-language = readPreference("homepage-language")==="zh" ? "zh" : "en";
-const savedTheme = readPreference("theme");
-document.documentElement.dataset.theme = ["light","dark"].includes(savedTheme) ? savedTheme :
-  (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-render();
-$("langToggle").addEventListener("click",()=>{
-  language=language==="en"?"zh":"en";savePreference("homepage-language",language);render();
+languageButton.addEventListener("click",()=>{
+  pageLanguage=pageLanguage==="en"?"zh":"en";
+  preference("homepage-language",pageLanguage);
+  renderPage();
+  updateNavigation();
 });
-$("themeToggle").addEventListener("click",()=>{
-  const theme=document.documentElement.dataset.theme==="dark"?"light":"dark";applyTheme(theme);savePreference("theme",theme);
-});
-$("publications").addEventListener("click",e=>{
-  const button=e.target.closest("button[data-view]");
-  if(!button || paperView===button.dataset.view) return;
-  paperView=button.dataset.view;
-  renderPublications();
-  $("publications").querySelector(`[data-view="${paperView}"]`).focus({preventScroll:true});
-});
-initNavigation();
+window.addEventListener("scroll",updateNavigation,{passive:true});
+window.addEventListener("resize",updateNavigation);
+languageButton.hidden=false;
+renderPage();
+updateNavigation();

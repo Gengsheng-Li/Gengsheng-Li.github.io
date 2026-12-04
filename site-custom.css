@@ -1,0 +1,84 @@
+/* The profile is intentionally text-only until a portrait is supplied. */
+.profile--no-portrait h1 { margin-top: 0; }
+.profile-metrics {
+  margin-top: 18px;
+  font-size: .87rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.profile-metrics strong { color: var(--ink); }
+.profile-metrics small { display: block; font-size: .8rem; }
+
+.publication--text { display: block; }
+.publication--text .paper-box-text { padding-left: 0; }
+.paper-links .paper-citations, .paper-links .paper-rank {
+  padding: 3px 5px;
+  font-size: .85rem;
+  line-height: 1.4;
+  font-weight: 700;
+}
+.paper-citations { color: #205d8d; }
+.paper-rank { color: #975415; }
+.authors + .author-note { font-size: .8rem; margin: 2px 0 0; color: var(--muted); }
+#publications-toggle, footer #themeToggle {
+  border: none;
+  padding: 2px 0;
+  background: transparent;
+  color: var(--link);
+  font: inherit;
+  text-underline-offset: .2em;
+}
+#publications-toggle { font-size: .875rem; }
+:is(#publications-toggle, footer #themeToggle):hover { text-decoration: underline; }
+.publications + .publications:not([hidden]) { margin-top: 30px; border-top: 1px solid var(--line); }
+.publications + .publications:not([hidden]) > .publication:first-child { padding-top: 30px; }
+footer #themeToggle { color: var(--muted); }
+
+@media (max-width: 924px) {
+  .profile--no-portrait { display: block; }
+  .profile-metrics { margin-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e4e8ec;
+  --muted: #abb5be;
+  --line: #37424b;
+  --link: #96cafa;
+  --dark-background: #182027;
+  --dark-surface: #222c34;
+  color: var(--ink);
+}
+html[data-theme="dark"] body,
+html[data-theme="dark"] .site-header {
+  color: var(--ink);
+  background: var(--dark-background);
+}
+html[data-theme="dark"] :is(dialog, .language-toggle, .dialog-header button) {
+  background: var(--dark-surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+html[data-theme="dark"] :is(.publication, .news-scroll, .portrait) { border-color: var(--line); }
+html[data-theme="dark"] .publication h3 a,
+html[data-theme="dark"] .authors { color: var(--ink); }
+html[data-theme="dark"] .paper-conference { color: #f19ca9; }
+html[data-theme="dark"] .paper-conference.preprint { color: var(--muted); }
+html[data-theme="dark"] .topic-tag { background: #183447; border-color: #5689b0; color: #a5d7ff; }
+html[data-theme="dark"] .resource-paper { background: #223b54; color: #a5d7ff; }
+html[data-theme="dark"] .resource-code { background: #333e47; color: #e1e7ec; }
+html[data-theme="dark"] .paper-citations { color: #9cd2f6; }
+html[data-theme="dark"] .paper-rank { color: #f5b775; }
+@media print {
+  footer #themeToggle { display: none; }
+}
+
+.profile h1 small { display: inline-block; white-space: nowrap; }
+.news-list--all .news-item { grid-template-columns: 6.6rem minmax(0, 1fr); }
+.news-date { white-space: nowrap; }
+.news-hint button { background: none; border: 0; padding: 0; color: var(--link); font: inherit; }
+.news-hint button:hover { text-decoration: underline; }
+#news-scroll:has(.news-list:not(.news-list--all)) { height: auto; max-height: 180px; }
