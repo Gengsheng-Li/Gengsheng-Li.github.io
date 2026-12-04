@@ -160,7 +160,7 @@ function renderAcademicContent(lang) {
   let showAll = Boolean(previousView && !previousView.hidden);
 
   function paperMarkup(p) {
-    const links = Object.entries(p.links || {}).filter(([, value]) => value);
+    const links = Object.entries(p.links || {}).filter(([key, url]) => key !== "Code" && url);
     const titleUrl = p.links?.Paper || links[0]?.[1];
     const title = titleUrl ? `<a href="${esc(titleUrl)}" ${outside}>${esc(p.title)}</a>` : esc(p.title);
     const preprint = p.status === "Preprint";
@@ -176,12 +176,10 @@ function renderAcademicContent(lang) {
       <img src="${esc(imageSource)}" alt="${esc(imageText)}" loading="lazy" referrerpolicy="no-referrer"></a></div>` : "";
     const topic = zh && p.domain === "Federated learning" ? "联邦学习" : p.domain;
     const note = p.note === "* Equal contribution" ? label(p.note, "* 同等贡献") : p.note;
-    const buttons = links.map(([key,url]) => {
-      const code = key === "Code";
-      const icon = code ? '<path d="m8 5-6 7 6 7m8-14 6 7-6 7M14 3l-4 18"/>' : '<path d="M6 2h8l4 4v16H6zM14 2v6h6M9 12h6M9 16h6"/>';
-      return `<a class="resource-button ${code ? "resource-code" : "resource-paper"}" href="${esc(url)}" ${outside}>
-        <svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>${esc(zh ? {Paper:"论文",Code:"代码"}[key] || key : key)}</a>`;
-    }).join("");
+    const buttons = links.map(([key, url]) =>
+      `<a class="resource-button resource-paper" href="${esc(url)}" ${outside}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6zM14 2v6h6M9 12h6M9 16h6"/></svg>${esc(key === "Paper" ? label("Paper", "论文") : key)}</a>`
+    ).join("");
     const cite = p.citations ? `<span class="paper-citations">${esc(label(p.citations + (p.citations === 1 ? " citation" : " citations"), p.citations + " 次引用"))}</span>` : "";
     const rank = p.alphaRank ? `<span class="paper-rank">alphaXiv #${esc(p.alphaRank)}</span>` : "";
     return `<article class="publication paper-box${imageSource ? "" : " publication--text"}">${thumbnail}<div class="paper-box-text">

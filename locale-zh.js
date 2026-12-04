@@ -26,6 +26,7 @@ function chineseNews() {
   const rubric = "Rubric-based On-policy Distillation";
   const diverse = "R-Diverse: Mitigating Diversity Illusion in Self-Play LLM Training";
   return Object.fromEntries([
+    acceptance("HI-OPD", "AAAI 2027"),
     acceptance(va, "NeurIPS 2026", "VA-OPD"),
     release("Distill What You Trust: Reliability-Aware Multi-Teacher On-Policy Distillation", "2609.23697"),
     release("Data-Free On-Policy Distillation: How Far Can We Go Without External Data?", "2609.14193"),
