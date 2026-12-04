@@ -89,7 +89,7 @@ const ZH = {
       org: "腾讯混元基础模型部",
       role: "后训练算法实习生（腾讯青云计划）",
       period: "2026 年 3 月至今",
-      detail: "研究大语言模型后训练中的同策略强化学习与蒸馏，参与 SRPO 和 Guided-OPD。",
+      detail: "研究大语言模型后训练中的同策略强化学习与蒸馏。",
     },
     "ModelBest (面壁智能), Applied Algorithms Department": {
       org: "面壁智能应用算法部",

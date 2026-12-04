@@ -21,7 +21,7 @@ const SITE = {
   links: {
     email: "ligengchengucd@163.com",
     scholar: "https://scholar.google.com/citations?user=uvBL9UMAAAAJ",
-    github: "https://github.com/Gengsheng-Li",
+    github: "",
     arxiv: "",                        // 例如 "https://arxiv.org/a/li_g_1"
     orcid: "",                        // 例如 "https://orcid.org/0000-0000-0000-0000"
     twitter: "",                      // 例如 "https://x.com/yourname"
@@ -236,7 +236,7 @@ const SITE = {
       org: "Tencent · Hunyuan, Foundation Model Department",
       role: "Post-training Algorithm Intern (Tencent Project Up / 青云计划)",
       period: "Mar 2026 – Present",
-      detail: "On-policy RL and distillation for LLM post-training (SRPO, Guided-OPD).",
+      detail: "On-policy RL and distillation for LLM post-training.",
     },
     {
       org: "ModelBest (面壁智能), Applied Algorithms Department",
