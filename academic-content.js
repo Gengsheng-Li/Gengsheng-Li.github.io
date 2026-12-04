@@ -150,7 +150,7 @@ function renderAcademicContent(lang) {
         details(entry).map(item => ` — ${esc(item)}`).join("")
       }</li></ul></article>`).join("")}</div>`;
 
-  const selectedIds = ["r-diverse", "srpo", "guided-opd", "data-free"];
+  const selectedIds = ["r-diverse", "srpo", "guided-opd", "data-free", "va-opd", "trustmopd"];
   const selected = selectedIds.map(id => SITE.publications.find(p => p.figure === id)).filter(Boolean);
   const other = SITE.publications.filter(p => !selected.includes(p));
   const previousView = get("publications").querySelector("#other-publications");

@@ -79,6 +79,10 @@ const SITE = {
   publications: [
     {
       domain: "OPD",
+      figure: "trustmopd",
+      image: "https://arxiv.org/html/2609.23697v4/teaser_figure_v6.png",
+      imageAlt: "TrustMOPD, Figure 1: token-level teacher weighting by reliability",
+      imageAltZh: "TrustMOPD 图 1，根据教师可靠性逐词元分配监督权重",
       title: "Distill What You Trust: Reliability-Aware Multi-Teacher On-Policy Distillation",
       authors: "Jie Sun*, Mao Zheng*, Mingyang Song*, Zeyuan Liu, Gengsheng Li, Houcheng Jiang, Yilin Cheng, Bichuan Feng, Yuchen Cai, Junfeng Fang, Xiang Wang",
       note: "* Equal contribution",
@@ -132,7 +136,7 @@ const SITE = {
       imageAlt: "Guided-OPD, Figure 2: curriculum turn-level guidance",
       imageAltZh: "Guided-OPD 图 2，基于课程学习的逐轮指导",
       title: "On-Policy Distillation with Curriculum Turn-level Guidance for Multi-turn Agents",
-      authors: "Gengsheng Li*, Mao Zheng*, Mingyang Song*, Ruiqi Liu, Tianyu Yang, Jie Sun, Qiyong Zhong, Haiyun Guo, Junfeng Fang, Dan Zhang, Jinqiao Wang",
+      authors: "Gengsheng Li*, Mao Zheng*, Mingyang Song*, Ruiqi Liu*, Tianyu Yang, Jie Sun, Qiyong Zhong, Haiyun Guo, Junfeng Fang, Dan Zhang, Jinqiao Wang",
       note: "* Equal contribution",
       venue: "EMNLP",
       status: "Accepted",
@@ -142,6 +146,10 @@ const SITE = {
     },
     {
       domain: "OPD",
+      figure: "va-opd",
+      image: "https://arxiv.org/html/2605.21924v1/method.png",
+      imageAlt: "VA-OPD, Figure 3: rollout reweighting and token-level grouped KL",
+      imageAltZh: "VA-OPD 图 3，轨迹加权与按词元分组计算 KL 散度",
       title: "Visual-Advantage On-Policy Distillation for Vision-Language Models",
       authors: "Ruiqi Liu*, Xiaolei Lv*, Gengsheng Li, Ximo Zhu, Zhiheng Wang, Zhengbo Zhang, Junkai Chen, Zhiheng Li, Bo Li, Jun Gao, Shu Wu",
       note: "* Equal contribution",
