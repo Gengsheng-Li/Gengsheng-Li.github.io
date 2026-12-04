@@ -1,53 +1,53 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gengsheng Li</title>
-  <meta name="description" content="Gengsheng Li — Publications and research on post-training for large language and vision-language models, with a focus on on-policy distillation and self-evolution." />
-  <meta name="author" content="Gengsheng Li" />
-
-  <!-- Open Graph / social preview -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Gengsheng Li" />
-  <meta property="og:description" content="Up-to-date list of publications and research." />
-
-  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20rx='22'%20fill='%234f46e5'/%3E%3Ctext%20x='50'%20y='68'%20font-size='52'%20font-family='Georgia,serif'%20fill='white'%20text-anchor='middle'%3EGL%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gengsheng Li · Research</title>
+  <meta name="description" content="Gengsheng Li's academic homepage. Research on recursive self-improvement and on-policy distillation for large language and vision-language models.">
+  <meta name="author" content="Gengsheng Li">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Gengsheng Li · Research">
+  <meta property="og:description" content="Research, publications, and experience in large model post-training.">
+  <link rel="canonical" href="https://gengsheng-li.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='11' fill='%23203f67'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='33' fill='white' text-anchor='middle'%3EGL%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=20261204">
+  <link rel="stylesheet" href="paper-figures.css?v=20261204">
+  <script defer src="locale-zh.js?v=20261204"></script>
+  <script defer src="paper-figures.js?v=20261204"></script>
+  <script defer src="main.js?v=20261204"></script>
 </head>
-<body>
-  <nav class="nav" id="nav">
-    <div class="nav__inner">
-      <a class="nav__brand" href="#top" id="navBrand">Gengsheng Li</a>
-      <div class="nav__menu">
-        <a href="#about">About</a>
-        <a href="#education">Education</a>
-        <a href="#experience">Experience</a>
-        <a href="#publications">Publications</a>
-        <a href="#honors">Awards</a>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode"></button>
+<body id="top">
+  <a class="skip-link" href="#content" data-zh="跳至正文">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead__inner">
+      <a class="wordmark" href="#top" aria-label="Gengsheng Li homepage"><span class="monogram" aria-hidden="true">GL</span><span>Gengsheng Li</span></a>
+      <nav id="navMenu" class="nav-links" aria-label="Sections">
+        <a href="#about" data-zh="简介" aria-current="location">About</a>
+        <a href="#publications" data-zh="论文">Publications</a>
+        <a href="#news" data-zh="动态">News</a>
+        <a href="#experience" data-zh="实习">Experience</a>
+        <a href="#education" data-zh="教育">Education</a>
+        <a href="#honors" data-zh="荣誉">Awards</a>
+      </nav>
+      <div class="header-tools">
+        <button type="button" class="lang-control" id="langToggle" lang="zh-CN">中文</button>
+        <button type="button" class="icon-control" id="themeToggle" aria-label="Switch theme"></button>
+        <button type="button" class="icon-control menu-control" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="navMenu"><span aria-hidden="true">☰</span></button>
       </div>
     </div>
-  </nav>
-
-  <main class="container" id="top">
-    <header class="hero" id="hero"></header>
-    <section class="section" id="about"></section>
-    <section class="section" id="news"></section>
-    <section class="section" id="education"></section>
-    <section class="section" id="experience"></section>
-    <section class="section" id="publications"></section>
-    <section class="section" id="honors"></section>
-  </main>
-
-  <footer class="footer" id="footer"></footer>
-
-  <noscript>
-    <p style="text-align:center;padding:2rem">This page needs JavaScript enabled to display the publication list.</p>
-  </noscript>
-
-  <script src="main.js?v=20261129-citations"></script>
+  </header>
+  <div class="page-layout">
+    <aside id="hero" class="profile" aria-label="Profile"><h1>Gengsheng Li</h1></aside>
+    <main id="content" tabindex="-1">
+      <section id="about"><h2>About me</h2><p>I study post-training for large language and vision-language models, with a focus on on-policy distillation and recursive self-improvement.</p></section>
+      <section id="publications"><h2>Publications</h2><noscript><p><a href="https://scholar.google.com/citations?user=uvBL9UMAAAAJ">View publications on Google Scholar</a></p></noscript></section>
+      <section id="news"></section>
+      <section id="experience"></section>
+      <section id="education"></section>
+      <section id="honors"></section>
+    </main>
+  </div>
+  <footer id="footer" class="footer"></footer>
 </body>
 </html>
-
-
