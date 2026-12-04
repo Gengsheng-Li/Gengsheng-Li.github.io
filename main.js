@@ -293,14 +293,15 @@ function escapeHtml(s) {
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
   }[c]));
 }
-function preference(key, value) {
+function preference(key, value, storageName = "localStorage") {
   try {
-    if (value !== undefined) localStorage.setItem(key, value);
-    else return localStorage.getItem(key);
+    const storage = window[storageName];
+    if (value !== undefined) storage.setItem(key, value);
+    else return storage.getItem(key);
   } catch { /* The controls work even if storage is unavailable. */ }
 }
 
-let pageLanguage = preference("homepage-language") === "zh" ? "zh" : "en";
+let pageLanguage = preference("homepage-language", undefined, "sessionStorage") === "zh" ? "zh" : "en";
 const root = document.documentElement;
 const languageButton = document.getElementById("language-toggle");
 // Use the template's white appearance on first visit, respecting explicit prior choices.
@@ -372,7 +373,7 @@ function updateNavigation() {
 }
 languageButton.addEventListener("click",()=>{
   pageLanguage=pageLanguage==="en"?"zh":"en";
-  preference("homepage-language",pageLanguage);
+  preference("homepage-language",pageLanguage,"sessionStorage");
   renderPage();
   updateNavigation();
 });

@@ -90,9 +90,6 @@ function renderAcademicContent(lang) {
   const works = label(
     "My first-author papers have been accepted at <strong>ICML 2026</strong>, <strong>COLM 2026</strong>, and <strong>EMNLP 2026 Main</strong>.",
     "我的三篇第一作者论文分别获 <strong>ICML 2026</strong>、<strong>COLM 2026</strong> 和 <strong>EMNLP 2026 主会</strong>录用。");
-  const emailLink = SITE.links.email ? `<p class="contact-note">${label(
-    `If you work on these topics, feel free to <a href="mailto:${esc(SITE.links.email)}">get in touch</a>.`,
-    `欢迎对这些方向感兴趣的研究者<a href="mailto:${esc(SITE.links.email)}">通过邮件与我交流</a>。`)}</p>` : "";
   get("about").innerHTML = heading("👋", label("About me", "关于我")) +
     `<p class="intro">${introduction}</p>` +
     (bio.length > 1 ? bio.slice(1) : bio).map(x => `<p>${esc(x)}</p>`).join("") +
@@ -101,7 +98,7 @@ function renderAcademicContent(lang) {
     <ul class="research-interests">${displayed.map(([name, , text]) =>
       `<li><span class="interest-mark" aria-hidden="true"></span><div><strong>${esc(zh ? ZH.interests[name] || name : name)}</strong>${
         text ? `<p>${esc(text)}</p>` : ""
-      }</div></li>`).join("")}</ul>${emailLink}`;
+      }</div></li>`).join("")}</ul>`;
 
   const highlightNames = {
     "Visual-Advantage On-Policy Distillation for Vision-Language Models": "VA-OPD",
@@ -125,7 +122,7 @@ function renderAcademicContent(lang) {
     if (releaseNewsScroller) releaseNewsScroller();
     const rows = fullNews ? SITE.news.map(n => ({date:n.date, html:zh ? ZH.news[n.html] || n.html : n.html})) : acceptances;
     const changeList = fullNews ? label("Acceptance highlights", "只看录用动态") : label(`All news (${SITE.news.length})`, `全部动态（${SITE.news.length}）`);
-    get("news").innerHTML = heading("🎉", fullNews ? label("News", "学术动态") : label("Congrats", "录用动态"),
+    get("news").innerHTML = heading("🎉", "News",
       '<button id="news-toggle" aria-controls="news-scroll" type="button"></button>') +
       `<div class="news-scroll" id="news-scroll" tabindex="0" role="region" aria-label="${fullNews ? label("Research news", "学术动态") : label("Acceptance highlights", "录用动态")}">
       <ul class="news-list${fullNews ? " news-list--all" : ""}">${rows.map(n => `<li class="news-item"><time class="news-date" datetime="${esc(n.date.replaceAll(".", "-"))}">${esc(n.date)}</time><p>${
