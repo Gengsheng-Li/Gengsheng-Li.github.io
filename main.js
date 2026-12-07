@@ -84,7 +84,7 @@ const SITE = {
       imageAlt: "TrustMOPD, Figure 1: token-level teacher weighting by reliability",
       imageAltZh: "TrustMOPD 图 1，根据教师可靠性逐词元分配监督权重",
       title: "Distill What You Trust: Reliability-Aware Multi-Teacher On-Policy Distillation",
-      authors: "Jie Sun*, Mao Zheng*, Mingyang Song*, Zeyuan Liu, Gengsheng Li, Houcheng Jiang, Yilin Cheng, Bichuan Feng, Yuchen Cai, Junfeng Fang, Xiang Wang",
+      authors: "Jie Sun*, Mao Zheng*, Mingyang Song*, Zeyuan Liu, Gengsheng Li*, Houcheng Jiang, Yilin Cheng, Bichuan Feng, Yuchen Cai, Junfeng Fang, Xiang Wang",
       note: "* Equal contribution",
       venue: "arXiv preprint",
       status: "Preprint",
