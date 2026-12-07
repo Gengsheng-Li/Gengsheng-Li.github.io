@@ -31,7 +31,7 @@ const SITE = {
 
   // Google Scholar 指标（会变化，记得偶尔更新；不想显示就把 showScholarStats 设为 false）
   showScholarStats: true,
-  scholarStats: { citations: 218, hIndex: 7, i10Index: 6 },
+  scholarStats: { citations: 227, hIndex: 7, i10Index: 6 },
 
   bio: [
     "I study post-training " +
@@ -141,7 +141,7 @@ const SITE = {
       venue: "EMNLP",
       status: "Accepted",
       year: 2026,
-      citations: 36,
+      citations: 40,
       links: { Paper: "https://arxiv.org/abs/2606.15912", Code: "https://github.com/Zzzz-166/Guided-OPD" },
     },
     {
@@ -156,7 +156,7 @@ const SITE = {
       venue: "NeurIPS",
       status: "Accepted",
       year: 2026,
-      citations: 39,
+      citations: 43,
       links: { Paper: "https://arxiv.org/abs/2605.21924" },
     },
     {
@@ -184,7 +184,7 @@ const SITE = {
       venue: "COLM",
       status: "Accepted",
       year: 2026,
-      citations: 85,
+      citations: 86,
       links: { Paper: "https://arxiv.org/abs/2604.02288" },
     },
     {
@@ -264,8 +264,8 @@ const SITE = {
     { year: "2024", text: "Outstanding Final Year Project, UCD" },
   ],
 
-  scholarUpdated: "2026-11-29",
-  lastUpdated: "2026-12-04",
+  scholarUpdated: "2026-12-07",
+  lastUpdated: "2026-12-07",
 };
 
 /* ============================================================================
